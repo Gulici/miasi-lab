@@ -1,0 +1,47 @@
+group pierwszy;
+
+deflt(elem) ::= <<
+    <elem; separator="\n">
+>>
+
+int(i) ::= <<
+PUSH #<i>
+>>
+
+load(id) ::= <<
+PUSH <id>
+>>
+
+assign(id, expr) ::= <<
+<expr>
+STORE <id>,A
+>>
+
+twoop(p1, p2) ::= <<
+<p1>
+<p2>
+>>
+
+add(p1,p2) ::= <<
+<twoop(p1,p2)>
+ADD A,B
+>>
+
+sub(p1,p2) ::= <<
+<twoop(p1,p2)>
+SUB A,B
+>>
+
+mul(p1,p2) ::= <<
+<twoop(p1,p2)>
+MUL A,B
+>>
+
+div(p1,p2) ::= <<
+<twoop(p1,p2)>
+DIV A,B
+>>
+
+dek(n) ::= <<
+DD <n>
+>>
